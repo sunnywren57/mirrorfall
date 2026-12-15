@@ -57,19 +57,19 @@ function differenceTemplates(paintingIndex, seedSalt) {
   const carrier = NEIGHBOURS[1];
   const child = NEIGHBOURS[3];
   return [
-    { kind: 'moon', x: j(74, 10), y: j(62, 8), r: 30, label: 'The door-island door opened' },
-    { kind: 'bird', x: j(196, 16), y: j(58, 8), r: 28, label: 'The key-fish swam away' },
-    { kind: 'lantern', x: j(318, 12), y: 96, r: 28, a: lp[0], b: lp[1], label: 'A moon-teacup changed colour' },
-    { kind: 'flag', x: j(452, 10), y: j(84, 8), r: 30, a: gp[0], b: gp[1], label: 'The stair-banner changed colour' },
+    { kind: 'moon', x: j(74, 10), y: j(62, 8), r: 30, label: 'The door-beast shell door opened' },
+    { kind: 'bird', x: j(196, 16), y: j(58, 8), r: 28, label: 'The key-fish monsters swam away' },
+    { kind: 'lantern', x: j(318, 12), y: 96, r: 28, a: lp[0], b: lp[1], label: 'The moon-teacup monster changed colour' },
+    { kind: 'flag', x: j(452, 10), y: j(84, 8), r: 30, a: gp[0], b: gp[1], label: 'The stair-beast changed colour' },
     { kind: 'window', x: j(150, 8), y: j(196, 8), r: 26, secret: true, label: 'A bubble window went dark' },
     { kind: 'cat', x: j(288, 14), y: j(168, 6), r: 30, label: 'Nokta the roof moth slipped away' },
-    { kind: 'clock', x: j(420, 8), y: j(182, 8), r: 30, label: 'The singing crystals changed their song' },
+    { kind: 'clock', x: j(420, 8), y: j(182, 8), r: 30, label: 'The crystal golem changed its song' },
     { kind: 'sign', x: j(64, 8), y: j(262, 10), r: 28, label: 'The mushroom sign symbol changed' },
     { kind: 'umbrella', x: j(196, 14), y: j(268, 8), r: 34, a: gp[1], b: gp[0], label: 'The giant leaf parasol changed colour' },
     { kind: 'smoke', x: j(492, 8), y: j(150, 10), r: 28, secret: true, label: 'Teapot steam curled the other way' },
     { kind: 'hat', x: runner.x + 28, y: Math.round(runner.y - 106 * runner.scale), r: 28, a: '#ffd166', b: '#2ec4b6', label: "Kipra's bell cap changed colour" },
     { kind: 'scarf', x: carrier.x + 4, y: Math.round(carrier.y - 142 * carrier.scale), r: 28, a: '#ff5c8a', b: '#2e7f86', label: "Brumbok's horn cap changed colour" },
-    { kind: 'balloon', x: j(512, 8), y: j(246, 12), r: 30, a: '#ff5c7a', b: '#3aa6ff', label: "Pipit's bubble aquarium changed colour" },
+    { kind: 'balloon', x: j(512, 8), y: j(246, 12), r: 30, a: '#ff5c7a', b: '#3aa6ff', label: "The jellyfish carrier changed colour" },
     { kind: 'flowers', x: j(384, 12), y: j(397, 4), r: 32, secret: true, a: fp[0], b: fp[1], label: 'The crystal sprouts changed colour' },
     { kind: 'duck', x: j(96, 16), y: j(406, 5), r: 30, label: 'Tumbara left the pond' },
   ].map((d, i) => ({ id: i, secret: !!d.secret, ...d, x: Math.max(34, Math.min(PAINT_W - 34, d.x)), y: Math.max(34, Math.min(PAINT_H - 26, d.y)) }));

@@ -6,13 +6,13 @@
 // Painterly neighbour plates (generated illustration, magenta-keyed, local
 // files only). The flat vector figures remain as a loading fallback.
 const SPRITES = {};
-for (const name of ['runner', 'carrier', 'reacher', 'child', 'cat', 'duck']) {
+for (const name of ['runner', 'carrier', 'reacher', 'child', 'cat', 'duck', 'float-door', 'float-keyfish', 'float-cup', 'float-stair', 'float-crystal', 'float-jelly']) {
   const img = new Image();
   img.src = new URL(`../assets/${name}.png`, import.meta.url).href;
   SPRITES[name] = img;
 }
 export function spritesLoaded() {
-  return ['runner','carrier','reacher','child','cat','duck'].every((n) => spriteReady(n));
+  return ['runner','carrier','reacher','child','cat','duck','float-door','float-keyfish','float-cup','float-stair','float-crystal','float-jelly'].every((n) => spriteReady(n));
 }
 export function spriteReady(name) {
   const img = SPRITES[name];

@@ -55,10 +55,10 @@ function drawFarLayer(ctx, painting, rng) {
   ctx.fillStyle = 'rgba(255,220,190,0.10)';
   ctx.fillRect(0, 190, PAINT_W, 60);
   if (painting.motif === 'balloon' || painting.motif === 'festival') {
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; i < 3; i++) {
       const x = 60 + rng() * 440;
       const y = 40 + rng() * 80;
-      doorIsland(ctx, x, y, 0.55 + rng() * 0.3, i % 2 === 0, [painting.accent, painting.accent2, '#7ee0d2'][i % 3]);
+      doorIsland(ctx, x, y, 0.42 + rng() * 0.22, i % 2 === 0, [painting.accent, painting.accent2, '#7ee0d2'][i % 3], 0);
     }
   }
   if (painting.motif === 'lighthouse') {
@@ -312,7 +312,7 @@ function drawGround(ctx, painting, rng, time) {
 function drawFestoon(ctx, painting, time) {
   // Strings of invented floating objects sagging across the monster square:
   // moon-teacups, key-fish, bubble aquariums and singing crystals.
-  for (const [y0, sag, count] of [[66, 44, 11], [118, 36, 9]]) {
+  for (const [y0, sag, count] of [[66, 44, 7], [118, 36, 6]]) {
     ctx.strokeStyle = 'rgba(24,18,40,0.75)'; ctx.lineWidth = 2.2;
     ctx.beginPath();
     ctx.moveTo(-6, y0);
@@ -324,10 +324,10 @@ function drawFestoon(ctx, painting, time) {
       const y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * (y0 + sag * 2) + t * t * (y0 - 8);
       const colour = [painting.accent, painting.accent2, '#7ee0d2', '#b388ff'][i % 4];
       const kind = (i + (y0 > 100 ? 1 : 0)) % 4;
-      if (kind === 0) moonTeacup(ctx, x, y + 14, 0.52, colour, time + i);
-      else if (kind === 1) keyFish(ctx, x, y + 12, 0.62, colour, time + i);
-      else if (kind === 2) bubbleOrb(ctx, x, y + 14, 0.52, colour, time + i);
-      else singingCrystals(ctx, x, y + 16, 0.42, i % 2 ? 'a' : 'b', time + i);
+      if (kind === 0) moonTeacup(ctx, x, y + 16, y0 > 100 ? 0.34 : 0.44, colour, time + i);
+      else if (kind === 1) keyFish(ctx, x, y + 14, y0 > 100 ? 0.4 : 0.52, colour, time + i);
+      else if (kind === 2) bubbleOrb(ctx, x, y + 16, y0 > 100 ? 0.32 : 0.42, colour, time + i);
+      else singingCrystals(ctx, x, y + 16, y0 > 100 ? 0.34 : 0.44, i % 2 ? 'a' : 'b', time + i);
     }
   }
 }
@@ -549,7 +549,7 @@ function drawDifference(ctx, diff, side, painting, time) {
     }
     case 'balloon': {
       ctx.strokeStyle = 'rgba(40,30,50,0.75)'; ctx.lineWidth = 1.8;
-      ctx.beginPath(); ctx.moveTo(x, y + 24); ctx.quadraticCurveTo(x - 8, y + 44, 515, 284); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x - 6, y + 46); ctx.quadraticCurveTo(x - 14, y + 58, 515, 284); ctx.stroke();
       bubbleOrb(ctx, x, y, 1.05, variant === 'a' ? diff.a : diff.b, time);
       break;
     }

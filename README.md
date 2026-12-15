@@ -35,7 +35,7 @@ different hour — and its ring lands centred on both twins.
 - `game/src/paintings.js` — the 12 paintings and their 15 measured differences each.
 - `game/src/painter.js` — the twin-painting renderer; only the measured variants differ.
 - `game/src/characters.js` — the monster cast (Kipra, Brumbok, Seluna, Pipit, Nokta, Tumbara), original 3D-animated plates mid-action in every scene.
-- `game/src/objects.js` — invented floating objects: door-islands, key-fish, moon-teacups, stair fragments, singing crystals, bubble aquariums.
+- `game/src/objects.js` — living floating monster creatures: door-beast, key-fish, moon-teacup monster, stair-beast, crystal golem, jellyfish carrier.
 - `game/assets/` — generated original monster plates (local PNGs, magenta-keyed).
 - `game/src/main.js` — game state, HUD, counter, hint lens, magnifier, map.
 - `game/src/audio.js` — tiny WebAudio synth, no audio files.
