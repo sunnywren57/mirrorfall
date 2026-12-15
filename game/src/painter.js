@@ -3,7 +3,7 @@
 // paintings.js, drawn last so each sits exactly on its anchor.
 
 import { PAINT_W, PAINT_H, NEIGHBOURS, seededRandom } from './paintings.js';
-import { drawNeighbour, shade } from './characters.js';
+import { drawNeighbour, shade, spriteReady } from './characters.js';
 
 function gradient(ctx, x0, y0, x1, y1, stops) {
   const g = ctx.createLinearGradient(x0, y0, x1, y1);
@@ -23,7 +23,7 @@ function drawSky(ctx, painting, rng, time) {
   ctx.fillStyle = gradient(ctx, 0, 0, 0, PAINT_H, [[0, painting.sky[0]], [0.55, painting.sky[1]], [1, painting.sky[2]]]);
   ctx.fillRect(0, 0, PAINT_W, PAINT_H);
   // Stars / pollen sparkles, identical on both panels.
-  for (let i = 0; i < 90; i++) {
+  for (let i = 0; i < 260; i++) {
     const x = rng() * PAINT_W;
     const y = rng() * 190;
     const tw = 0.35 + 0.65 * Math.abs(Math.sin(time * 1.7 + i * 1.3));
@@ -432,7 +432,15 @@ function drawDifference(ctx, diff, side, painting, time) {
       break;
     }
     case 'cat': {
-      if (variant === 'a') {
+      const catImg = variant === 'a' ? spriteReady('cat') : null;
+      if (catImg) {
+        ctx.strokeStyle = 'rgba(20,14,34,0.55)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(x - 36, y + 19); ctx.lineTo(x + 36, y + 19); ctx.stroke();
+        ctx.fillStyle = 'rgba(10,8,24,0.35)';
+        ctx.beginPath(); ctx.ellipse(x, y + 19, 26, 5, 0, 0, Math.PI * 2); ctx.fill();
+        const ch = 64; const cw = ch * (catImg.naturalWidth / catImg.naturalHeight);
+        ctx.drawImage(catImg, x - cw / 2, y + 19 - ch, cw, ch);
+      } else if (variant === 'a') {
         // Roof line the cat sits on, tail curled, eyes half closed.
         ctx.strokeStyle = 'rgba(20,14,34,0.55)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo(x - 34, y + 17); ctx.lineTo(x + 34, y + 17); ctx.stroke();
@@ -558,7 +566,7 @@ function drawDifference(ctx, diff, side, painting, time) {
       const colour = variant === 'a' ? diff.a : diff.b;
       const flutter = Math.sin(time * 3.1) * 3;
       ctx.fillStyle = gradient(ctx, x - 14, y - 8, x + 14, y + 16, [[0, shade(colour, 44)], [1, shade(colour, -34)]]);
-      ctx.beginPath(); ctx.ellipse(x, y, 16, 8.5, 0.1, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(x, y, 13, 7, 0.1, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath();
       ctx.moveTo(x + 8, y + 4);
       ctx.quadraticCurveTo(x + 26, y + 10 + flutter, x + 30, y + 26 + flutter);
@@ -610,7 +618,14 @@ function drawDifference(ctx, diff, side, painting, time) {
       break;
     }
     case 'duck': {
-      if (variant === 'a') {
+      const duckImg = variant === 'a' ? spriteReady('duck') : null;
+      if (duckImg) {
+        const bob = Math.sin(time * 2.6) * 1.8;
+        ctx.strokeStyle = 'rgba(255,240,200,0.55)'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.ellipse(x, y + 13, 42, 7.5, 0, 0, Math.PI * 2); ctx.stroke();
+        const dw = 92; const dh = dw * (duckImg.naturalHeight / duckImg.naturalWidth);
+        ctx.drawImage(duckImg, x - dw / 2, y + 13 - dh + bob, dw, dh);
+      } else if (variant === 'a') {
         const bob = Math.sin(time * 2.6) * 1.8;
         ctx.strokeStyle = 'rgba(255,240,200,0.55)'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.ellipse(x, y + 11, 30, 6.5, 0, 0, Math.PI * 2); ctx.stroke();
@@ -653,10 +668,10 @@ export function drawPainting(ctx, painting, paintingIndex, differences, side, ti
   for (const diff of differences) drawDifference(ctx, diff, side, painting, time);
   // Painterly finish: brush-stroke sheen, grain and a soft vignette.
   const sheen = seededRandom(31337 + paintingIndex);
-  for (let i = 0; i < 90; i++) {
+  for (let i = 0; i < 260; i++) {
     const x = sheen() * PAINT_W;
     const y = sheen() * PAINT_H;
-    ctx.strokeStyle = `rgba(255,244,220,${0.03 + sheen() * 0.05})`;
+    ctx.strokeStyle = sheen() > 0.45 ? `rgba(255,244,220,${0.03 + sheen() * 0.06})` : `rgba(24,16,48,${0.03 + sheen() * 0.05})`;
     ctx.lineWidth = 3 + sheen() * 5;
     ctx.lineCap = 'round';
     ctx.beginPath();

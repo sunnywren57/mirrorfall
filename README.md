@@ -34,7 +34,8 @@ different hour — and its ring lands centred on both twins.
 
 - `game/src/paintings.js` — the 12 paintings and their 15 measured differences each.
 - `game/src/painter.js` — the twin-painting renderer; only the measured variants differ.
-- `game/src/characters.js` — the four neighbours, mid-action in every scene.
+- `game/src/characters.js` — the four neighbours, painterly plates mid-action in every scene.
+- `game/assets/` — generated painterly neighbour, cat and duck plates (local PNGs).
 - `game/src/main.js` — game state, HUD, counter, hint lens, magnifier, map.
 - `game/src/audio.js` — tiny WebAudio synth, no audio files.
 - `main.ts` — hand-in program: copies `game/` and `screenshots/` out and writes the dossier.

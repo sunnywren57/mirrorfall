@@ -2,6 +2,30 @@
 // scene with contact shadows, shared warm rim light and a gentle idle sway.
 // Both panels call this with the same clock, so the twins never drift apart.
 
+
+// Painterly neighbour plates (generated illustration, magenta-keyed, local
+// files only). The flat vector figures remain as a loading fallback.
+const SPRITES = {};
+for (const name of ['runner', 'carrier', 'reacher', 'child', 'cat', 'duck']) {
+  const img = new Image();
+  img.src = new URL(`../assets/${name}.png`, import.meta.url).href;
+  SPRITES[name] = img;
+}
+export function spritesLoaded() {
+  return ['runner','carrier','reacher','child','cat','duck'].every((n) => spriteReady(n));
+}
+export function spriteReady(name) {
+  const img = SPRITES[name];
+  return img && img.complete && img.naturalWidth > 0 ? img : null;
+}
+// pose -> [sprite, drawn height at scale 1, body-centre x fraction]
+const POSE_SPRITE = {
+  run: ['runner', 132, 0.55],
+  carry: ['carrier', 140, 0.47],
+  reach: ['reacher', 146, 0.52],
+  jump: ['child', 118, 0.5],
+};
+
 function limb(ctx, x1, y1, x2, y2, x3, y3, width, colour) {
   ctx.strokeStyle = colour;
   ctx.lineWidth = width;
@@ -27,6 +51,27 @@ function shoe(ctx, x, y, flip, colour) {
 export function drawNeighbour(ctx, person, time) {
   const sway = Math.sin(time * 2.1 + person.x * 0.05) * 1.6;
   const jumpLift = person.pose === 'jump' ? Math.abs(Math.sin(time * 2.6)) * 7 : 0;
+  const plate = POSE_SPRITE[person.pose];
+  const img = plate && spriteReady(plate[0]);
+  if (img) {
+    const h = plate[1] * person.scale;
+    const w = h * (img.naturalWidth / img.naturalHeight);
+    ctx.save();
+    ctx.translate(person.x, person.y - jumpLift);
+    // Contact shadow planted under the feet, shared warm pool of light.
+    const pool = ctx.createRadialGradient(0, 2, 2, 0, 2, 52 * person.scale);
+    pool.addColorStop(0, 'rgba(255,205,130,0.28)');
+    pool.addColorStop(1, 'rgba(255,205,130,0)');
+    ctx.fillStyle = pool;
+    ctx.beginPath(); ctx.ellipse(0, 2, 52 * person.scale, 13 * person.scale, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(10,8,24,0.42)';
+    ctx.beginPath(); ctx.ellipse(0, 4 + jumpLift * 0.7, (34 - jumpLift) * person.scale, 7.5 * person.scale, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.rotate(Math.sin(time * 2.1 + person.x * 0.05) * 0.012);
+    ctx.scale(person.flip, 1);
+    ctx.drawImage(img, -w * plate[2], -h + 4, w, h);
+    ctx.restore();
+    return;
+  }
   ctx.save();
   ctx.translate(person.x, person.y - jumpLift);
   ctx.scale(person.scale * person.flip, person.scale);

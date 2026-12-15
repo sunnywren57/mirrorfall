@@ -5,6 +5,7 @@
 
 import { PAINTINGS, PAINT_W, PAINT_H, differencesFor, dailyPaintingIndex, dailySeedSalt } from './paintings.js';
 import { drawPainting } from './painter.js';
+import { spritesLoaded } from './characters.js';
 import { playFind, playWrong, playHint, playComplete, playClick, toggleMute, isMuted } from './audio.js';
 
 const W = 1280;
@@ -652,7 +653,10 @@ function drawMap() {
   ctx.font = '600 17px Georgia, serif';
   ctx.fillText('Twelve twin paintings, fifteen differences each. Later rooms hide them better and give you less time.', 36, 82);
   addButton(W - 196, 26, 160, 44, 'Back', () => { state.screen = state.found.size || state.finished ? 'play' : 'menu'; });
-  if (!mapThumbs) buildMapThumbs();
+  if (!mapThumbs || (!mapThumbs.painterly && spritesLoaded())) {
+    buildMapThumbs();
+    mapThumbs.painterly = spritesLoaded();
+  }
   PAINTINGS.forEach((p, i) => {
     const col = i % 4;
     const row = Math.floor(i / 4);
