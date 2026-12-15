@@ -8,10 +8,10 @@ export const PAINT_H = 430;
 // The four neighbours who live in every painting. Head centre is
 // (x, y - 84*scale); hat and scarf differences anchor to that point.
 export const NEIGHBOURS = [
-  { x: 118, y: 356, scale: 1.0, pose: 'run', cloth: '#c94f6d', cloth2: '#7a2e4a', hair: '#3a2418', skin: '#f2c49b', flip: 1 },
-  { x: 302, y: 368, scale: 1.08, pose: 'carry', cloth: '#2e7f86', cloth2: '#17545e', hair: '#191410', skin: '#c98a5e', flip: 1 },
-  { x: 382, y: 354, scale: 1.0, pose: 'reach', cloth: '#e0a83c', cloth2: '#9c6a1e', hair: '#5a3418', skin: '#f6d3ae', flip: -1 },
-  { x: 492, y: 372, scale: 0.78, pose: 'jump', cloth: '#6a5acd', cloth2: '#40357f', hair: '#241a12', skin: '#e8b088', flip: -1 },
+  { x: 118, y: 360, scale: 1.13, pose: 'run', cloth: '#c94f6d', cloth2: '#7a2e4a', hair: '#3a2418', skin: '#f2c49b', flip: 1 },
+  { x: 302, y: 372, scale: 1.19, pose: 'carry', cloth: '#2e7f86', cloth2: '#17545e', hair: '#191410', skin: '#c98a5e', flip: 1 },
+  { x: 386, y: 358, scale: 1.11, pose: 'reach', cloth: '#e0a83c', cloth2: '#9c6a1e', hair: '#5a3418', skin: '#f6d3ae', flip: -1 },
+  { x: 496, y: 376, scale: 0.88, pose: 'jump', cloth: '#6a5acd', cloth2: '#40357f', hair: '#241a12', skin: '#e8b088', flip: -1 },
 ];
 
 export const PAINTINGS = [

@@ -24,7 +24,7 @@ function drawSky(ctx, painting, rng, time) {
   ctx.fillStyle = gradient(ctx, 0, 0, 0, PAINT_H, [[0, painting.sky[0]], [0.55, painting.sky[1]], [1, painting.sky[2]]]);
   ctx.fillRect(0, 0, PAINT_W, PAINT_H);
   // Stars / pollen sparkles, identical on both panels.
-  for (let i = 0; i < 260; i++) {
+  for (let i = 0; i < 130; i++) {
     const x = rng() * PAINT_W;
     const y = rng() * 190;
     const tw = 0.35 + 0.65 * Math.abs(Math.sin(time * 1.7 + i * 1.3));
@@ -55,7 +55,7 @@ function drawFarLayer(ctx, painting, rng) {
   ctx.fillStyle = 'rgba(255,220,190,0.10)';
   ctx.fillRect(0, 190, PAINT_W, 60);
   if (painting.motif === 'balloon' || painting.motif === 'festival') {
-    for (let i = 0; i < 3; i++) {
+    for (let i = 0; i < 1; i++) {
       const x = 60 + rng() * 440;
       const y = 40 + rng() * 80;
       doorIsland(ctx, x, y, 0.42 + rng() * 0.22, i % 2 === 0, [painting.accent, painting.accent2, '#7ee0d2'][i % 3], 0);
@@ -246,7 +246,7 @@ function drawGround(ctx, painting, rng, time) {
       ctx.beginPath(); ctx.ellipse(x + w / 2, y - 1.5, w * 0.4, 4.6 + row, 0, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke();
     }
   }
-  for (let i = 0; i < 130; i++) {
+  for (let i = 0; i < 55; i++) {
     const x = rng() * PAINT_W;
     const y = 302 + rng() * 122;
     ctx.strokeStyle = `rgba(255,240,210,${0.05 + rng() * 0.09})`;
@@ -312,7 +312,7 @@ function drawGround(ctx, painting, rng, time) {
 function drawFestoon(ctx, painting, time) {
   // Strings of invented floating objects sagging across the monster square:
   // moon-teacups, key-fish, bubble aquariums and singing crystals.
-  for (const [y0, sag, count] of [[66, 44, 7], [118, 36, 6]]) {
+  for (const [y0, sag, count] of [[66, 44, 5], [118, 36, 4]]) {
     ctx.strokeStyle = 'rgba(24,18,40,0.75)'; ctx.lineWidth = 2.2;
     ctx.beginPath();
     ctx.moveTo(-6, y0);
@@ -324,10 +324,10 @@ function drawFestoon(ctx, painting, time) {
       const y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * (y0 + sag * 2) + t * t * (y0 - 8);
       const colour = [painting.accent, painting.accent2, '#7ee0d2', '#b388ff'][i % 4];
       const kind = (i + (y0 > 100 ? 1 : 0)) % 4;
-      if (kind === 0) moonTeacup(ctx, x, y + 16, y0 > 100 ? 0.34 : 0.44, colour, time + i);
-      else if (kind === 1) keyFish(ctx, x, y + 14, y0 > 100 ? 0.4 : 0.52, colour, time + i);
-      else if (kind === 2) bubbleOrb(ctx, x, y + 16, y0 > 100 ? 0.32 : 0.42, colour, time + i);
-      else singingCrystals(ctx, x, y + 16, y0 > 100 ? 0.34 : 0.44, i % 2 ? 'a' : 'b', time + i);
+      if (kind === 0) moonTeacup(ctx, x, y + 16, y0 > 100 ? 0.3 : 0.38, colour, time + i);
+      else if (kind === 1) keyFish(ctx, x, y + 14, y0 > 100 ? 0.36 : 0.46, colour, time + i);
+      else if (kind === 2) bubbleOrb(ctx, x, y + 16, y0 > 100 ? 0.28 : 0.36, colour, time + i);
+      else singingCrystals(ctx, x, y + 16, y0 > 100 ? 0.3 : 0.38, i % 2 ? 'a' : 'b', time + i);
     }
   }
 }
@@ -624,7 +624,7 @@ export function drawPainting(ctx, painting, paintingIndex, differences, side, ti
   for (const diff of differences) drawDifference(ctx, diff, side, painting, time);
   // Diorama finish: soft sheen and a gentle vignette.
   const sheen = seededRandom(31337 + paintingIndex);
-  for (let i = 0; i < 90; i++) {
+  for (let i = 0; i < 38; i++) {
     const x = sheen() * PAINT_W;
     const y = sheen() * PAINT_H;
     ctx.strokeStyle = sheen() > 0.45 ? `rgba(255,244,220,${0.03 + sheen() * 0.06})` : `rgba(24,16,48,${0.03 + sheen() * 0.05})`;
@@ -634,6 +634,18 @@ export function drawPainting(ctx, painting, paintingIndex, differences, side, ti
     ctx.moveTo(x, y);
     ctx.quadraticCurveTo(x + 16, y - 4, x + 34, y + 2);
     ctx.stroke();
+  }
+  // Atmospheric depth: haze band over the rooftops, dark foreground
+  // foliage framing the lower corners so the monsters sit in a stage.
+  const haze = gradient(ctx, 0, 150, 0, 310, [[0, 'rgba(255,220,190,0)'], [0.55, 'rgba(255,220,190,0.10)'], [1, 'rgba(255,220,190,0)']]);
+  ctx.fillStyle = haze; ctx.fillRect(0, 150, PAINT_W, 160);
+  for (const [fx, flip] of [[0, 1], [PAINT_W, -1]]) {
+    ctx.fillStyle = 'rgba(14,10,32,0.55)';
+    for (const [dx, dy, r] of [[6, 428, 46], [38, 436, 34], [2, 392, 26]]) {
+      ctx.beginPath(); ctx.ellipse(fx + flip * dx, dy, r, r * 0.62, flip * 0.5, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.fillStyle = 'rgba(255,214,150,0.16)';
+    ctx.beginPath(); ctx.ellipse(fx + flip * 20, 404, 30, 9, flip * 0.5, 0, Math.PI * 2); ctx.fill();
   }
   const vignette = ctx.createRadialGradient(PAINT_W / 2, PAINT_H / 2, PAINT_H * 0.42, PAINT_W / 2, PAINT_H / 2, PAINT_W * 0.72);
   vignette.addColorStop(0, 'rgba(16,10,34,0)');

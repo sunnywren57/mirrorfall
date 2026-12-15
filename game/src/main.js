@@ -283,19 +283,19 @@ function drawFoundRings(panelX, now) {
     const r = Math.min(35, diff.r + 5) * pop;
     ctx.save();
     ctx.shadowColor = diff.secret ? 'rgba(255,209,102,0.95)' : 'rgba(255,120,160,0.8)';
-    ctx.shadowBlur = 13;
-    ctx.strokeStyle = diff.secret ? '#ffd166' : '#ff5c8a';
-    ctx.lineWidth = 4.4;
+    ctx.shadowBlur = 7;
+    ctx.strokeStyle = diff.secret ? 'rgba(255,209,102,0.92)' : 'rgba(255,110,155,0.88)';
+    ctx.lineWidth = 2.7;
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
-    ctx.strokeStyle = 'rgba(255,248,226,0.95)';
-    ctx.lineWidth = 1.8;
-    ctx.beginPath(); ctx.arc(x, y, r + 4.6, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,248,226,0.55)';
+    ctx.lineWidth = 1.1;
+    ctx.beginPath(); ctx.arc(x, y, r + 3.4, 0, Math.PI * 2); ctx.stroke();
     ctx.restore();
     // Check badge on the ring's shoulder.
     const bx = x + r * 0.72;
     const by = y - r * 0.72;
     ctx.fillStyle = diff.secret ? '#b8860b' : '#c94f6d';
-    ctx.beginPath(); ctx.arc(bx, by, 10, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(bx, by, 8.2, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = '#fff6e2'; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
     ctx.beginPath();
     ctx.moveTo(bx - 4.6, by + 0.4);
