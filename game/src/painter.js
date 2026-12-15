@@ -135,9 +135,16 @@ function drawHouses(ctx, painting, rng, time) {
   ];
   for (const house of houses) {
     const top = 300 - house.h;
+    // Sculpted diorama wall: rounded corners, lit face, shaded side return.
+    ctx.fillStyle = 'rgba(12,8,28,0.35)';
+    ctx.beginPath(); ctx.ellipse(house.x + house.w / 2, 302, house.w * 0.56, 9, 0, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = gradient(ctx, house.x, top, house.x + house.w, 300,
-      [[0, shade(house.wall, 26)], [1, shade(house.wall, -30)]]);
-    ctx.fillRect(house.x, top, house.w, house.h);
+      [[0, shade(house.wall, 38)], [0.72, shade(house.wall, 4)], [1, shade(house.wall, -42)]]);
+    ctx.beginPath(); ctx.roundRect(house.x, top, house.w, house.h, 14); ctx.fill();
+    ctx.fillStyle = 'rgba(255,236,200,0.20)';
+    ctx.beginPath(); ctx.roundRect(house.x + 5, top + 5, house.w - 10, 12, 6); ctx.fill();
+    ctx.fillStyle = 'rgba(10,8,30,0.28)';
+    ctx.beginPath(); ctx.roundRect(house.x + house.w - 20, top + 8, 15, house.h - 12, 7); ctx.fill();
     // Roof with shingle rows and a snow / moss cap by motif.
     ctx.fillStyle = shade(painting.mid, -18);
     ctx.beginPath();
@@ -145,6 +152,13 @@ function drawHouses(ctx, painting, rng, time) {
     ctx.lineTo(house.x + house.w / 2, top - 42);
     ctx.lineTo(house.x + house.w + 10, top + 4);
     ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,224,180,0.28)';
+    ctx.beginPath();
+    ctx.moveTo(house.x - 10, top + 4); ctx.lineTo(house.x + house.w / 2, top - 42);
+    ctx.lineTo(house.x + house.w / 2, top - 34); ctx.lineTo(house.x - 2, top + 8);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(10,8,30,0.30)';
+    ctx.fillRect(house.x - 6, top + 2, house.w + 12, 9);
     ctx.strokeStyle = 'rgba(0,0,0,0.22)'; ctx.lineWidth = 2;
     for (let i = 1; i < 4; i++) {
       ctx.beginPath();
@@ -215,7 +229,17 @@ function drawHouses(ctx, painting, rng, time) {
 function drawGround(ctx, painting, rng, time) {
   ctx.fillStyle = gradient(ctx, 0, 296, 0, PAINT_H, [[0, shade(painting.ground, 18)], [1, shade(painting.ground, -34)]]);
   ctx.fillRect(0, 296, PAINT_W, PAINT_H - 296);
-  // Plaza cobbles / grass strokes.
+  // Sculpted plaza cobbles in perspective rows, each with a lit top edge.
+  for (let row = 0; row < 7; row++) {
+    const y = 308 + row * 18;
+    const w = 34 + row * 9;
+    for (let x = -20 + (row % 2) * w * 0.5; x < PAINT_W + w; x += w) {
+      ctx.fillStyle = row % 2 ? 'rgba(255,240,210,0.07)' : 'rgba(12,10,34,0.13)';
+      ctx.beginPath(); ctx.ellipse(x + w / 2, y, w * 0.46, 6 + row * 1.1, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,238,205,0.13)'; ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.ellipse(x + w / 2, y - 1.5, w * 0.4, 4.6 + row, 0, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke();
+    }
+  }
   for (let i = 0; i < 130; i++) {
     const x = rng() * PAINT_W;
     const y = 302 + rng() * 122;
@@ -438,7 +462,7 @@ function drawDifference(ctx, diff, side, painting, time) {
         ctx.beginPath(); ctx.moveTo(x - 36, y + 19); ctx.lineTo(x + 36, y + 19); ctx.stroke();
         ctx.fillStyle = 'rgba(10,8,24,0.35)';
         ctx.beginPath(); ctx.ellipse(x, y + 19, 26, 5, 0, 0, Math.PI * 2); ctx.fill();
-        const ch = 64; const cw = ch * (catImg.naturalWidth / catImg.naturalHeight);
+        const ch = 80; const cw = ch * (catImg.naturalWidth / catImg.naturalHeight);
         ctx.drawImage(catImg, x - cw / 2, y + 19 - ch, cw, ch);
       } else if (variant === 'a') {
         // Roof line the cat sits on, tail curled, eyes half closed.
@@ -548,33 +572,37 @@ function drawDifference(ctx, diff, side, painting, time) {
       break;
     }
     case 'hat': {
+      // Knit bobble cap sitting on the runner's head, recoloured per twin.
       const colour = variant === 'a' ? diff.a : diff.b;
-      ctx.fillStyle = gradient(ctx, x - 16, y - 12, x + 16, y + 8, [[0, shade(colour, 48)], [1, shade(colour, -34)]]);
-      ctx.beginPath(); ctx.ellipse(x, y + 5, 19, 5.6, -0.08, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = gradient(ctx, x - 17, y - 20, x + 17, y + 10, [[0, shade(colour, 52)], [1, shade(colour, -36)]]);
       ctx.beginPath();
-      ctx.moveTo(x - 12, y + 4);
-      ctx.quadraticCurveTo(x - 11, y - 15, x + 1, y - 16);
-      ctx.quadraticCurveTo(x + 13, y - 14, x + 12, y + 4);
+      ctx.moveTo(x - 16, y + 8);
+      ctx.quadraticCurveTo(x - 17, y - 16, x, y - 19);
+      ctx.quadraticCurveTo(x + 17, y - 16, x + 16, y + 8);
       ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#c94f6d'; ctx.fillRect(x - 12, y - 1, 24, 5);
-      glowDot(ctx, x + 12, y - 13, 9, 'rgba(255,240,200,0.7)');
-      ctx.fillStyle = '#fff2d4';
-      ctx.beginPath(); ctx.arc(x + 12, y - 13, 3.6, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(30,20,40,0.28)'; ctx.lineWidth = 2;
+      for (const dx of [-10, -4, 3, 10]) {
+        ctx.beginPath(); ctx.moveTo(x + dx, y - 15 + Math.abs(dx) * 0.5); ctx.lineTo(x + dx, y + 6); ctx.stroke();
+      }
+      ctx.fillStyle = shade(colour, -18);
+      ctx.beginPath(); ctx.roundRect(x - 17, y + 5, 34, 8, 4); ctx.fill();
+      ctx.fillStyle = gradient(ctx, x - 7, y - 30, x + 7, y - 16, [[0, shade(colour, 66)], [1, shade(colour, -10)]]);
+      ctx.beginPath(); ctx.arc(x, y - 23, 7.5, 0, Math.PI * 2); ctx.fill();
       break;
     }
     case 'scarf': {
+      // The carrier's flat cap, recoloured per twin, brim over the brow.
       const colour = variant === 'a' ? diff.a : diff.b;
-      const flutter = Math.sin(time * 3.1) * 3;
-      ctx.fillStyle = gradient(ctx, x - 14, y - 8, x + 14, y + 16, [[0, shade(colour, 44)], [1, shade(colour, -34)]]);
-      ctx.beginPath(); ctx.ellipse(x, y, 13, 7, 0.1, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = gradient(ctx, x - 20, y - 14, x + 20, y + 8, [[0, shade(colour, 50)], [1, shade(colour, -38)]]);
       ctx.beginPath();
-      ctx.moveTo(x + 8, y + 4);
-      ctx.quadraticCurveTo(x + 26, y + 10 + flutter, x + 30, y + 26 + flutter);
-      ctx.lineTo(x + 19, y + 29 + flutter);
-      ctx.quadraticCurveTo(x + 15, y + 16, x + 5, y + 9);
+      ctx.moveTo(x - 19, y + 4);
+      ctx.quadraticCurveTo(x - 18, y - 13, x + 2, y - 14);
+      ctx.quadraticCurveTo(x + 20, y - 12, x + 19, y + 3);
       ctx.closePath(); ctx.fill();
-      ctx.strokeStyle = 'rgba(255,244,214,0.8)'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(x + 20, y + 27 + flutter); ctx.lineTo(x + 29, y + 24 + flutter); ctx.stroke();
+      ctx.fillStyle = shade(colour, -30);
+      ctx.beginPath(); ctx.ellipse(x + 15, y + 5, 13, 4.6, 0.1, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = shade(colour, 30);
+      ctx.beginPath(); ctx.arc(x + 1, y - 14, 3.4, 0, Math.PI * 2); ctx.fill();
       break;
     }
     case 'balloon': {
@@ -623,8 +651,8 @@ function drawDifference(ctx, diff, side, painting, time) {
         const bob = Math.sin(time * 2.6) * 1.8;
         ctx.strokeStyle = 'rgba(255,240,200,0.55)'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.ellipse(x, y + 13, 42, 7.5, 0, 0, Math.PI * 2); ctx.stroke();
-        const dw = 92; const dh = dw * (duckImg.naturalHeight / duckImg.naturalWidth);
-        ctx.drawImage(duckImg, x - dw / 2, y + 13 - dh + bob, dw, dh);
+        const dw = 70; const dh = dw * (duckImg.naturalHeight / duckImg.naturalWidth);
+        ctx.drawImage(duckImg, x - dw / 2, y + 17 - dh + bob, dw, dh);
       } else if (variant === 'a') {
         const bob = Math.sin(time * 2.6) * 1.8;
         ctx.strokeStyle = 'rgba(255,240,200,0.55)'; ctx.lineWidth = 2;
@@ -666,9 +694,9 @@ export function drawPainting(ctx, painting, paintingIndex, differences, side, ti
   drawFestoon(ctx, painting, time);
   for (const person of NEIGHBOURS) drawNeighbour(ctx, person, time);
   for (const diff of differences) drawDifference(ctx, diff, side, painting, time);
-  // Painterly finish: brush-stroke sheen, grain and a soft vignette.
+  // Diorama finish: soft sheen and a gentle vignette.
   const sheen = seededRandom(31337 + paintingIndex);
-  for (let i = 0; i < 260; i++) {
+  for (let i = 0; i < 90; i++) {
     const x = sheen() * PAINT_W;
     const y = sheen() * PAINT_H;
     ctx.strokeStyle = sheen() > 0.45 ? `rgba(255,244,220,${0.03 + sheen() * 0.06})` : `rgba(24,16,48,${0.03 + sheen() * 0.05})`;
