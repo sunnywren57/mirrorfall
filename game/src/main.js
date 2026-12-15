@@ -768,7 +768,7 @@ function applyShotState() {
     state.bestStreak = 5;
     state.score = 2140;
     state.secondsLeft = 84;
-    state.toast = 'The tower flag changed colour  +275';
+    state.toast = 'The stair-banner changed colour  +275';
   } else if (shot === 'zoom') {
     startPainting(4, 'campaign');
     state.differences.slice(0, 6).forEach((d) => {

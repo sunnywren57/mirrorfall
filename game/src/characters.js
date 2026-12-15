@@ -20,10 +20,10 @@ export function spriteReady(name) {
 }
 // pose -> [sprite, drawn height at scale 1, body-centre x fraction]
 const POSE_SPRITE = {
-  run: ['runner', 132, 0.55],
-  carry: ['carrier', 140, 0.47],
-  reach: ['reacher', 146, 0.52],
-  jump: ['child', 118, 0.5],
+  run: ['runner', 126, 0.52],
+  carry: ['carrier', 142, 0.46],
+  reach: ['reacher', 152, 0.5],
+  jump: ['child', 126, 0.5],
 };
 
 function limb(ctx, x1, y1, x2, y2, x3, y3, width, colour) {

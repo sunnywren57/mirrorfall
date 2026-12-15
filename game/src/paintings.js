@@ -15,17 +15,17 @@ export const NEIGHBOURS = [
 ];
 
 export const PAINTINGS = [
-  { name: 'Lantern Harbor', motif: 'harbor', sky: ['#1d2a5e', '#7a4a7e', '#e88a5a'], far: '#33406e', mid: '#4a3a5e', ground: '#2c3550', accent: '#ffb347', accent2: '#ff6b6b', water: '#1e4a6e', seconds: 240 },
-  { name: 'Ember Market', motif: 'market', sky: ['#3a1e4e', '#9c3d54', '#f2a65a'], far: '#5e2e4a', mid: '#6e3a3a', ground: '#4a2c34', accent: '#ffd166', accent2: '#ef476f', water: '#5e3a4a', seconds: 230 },
-  { name: 'Moonlit Forest', motif: 'forest', sky: ['#0e2a3a', '#1e5e5a', '#7ec8a9'], far: '#17403e', mid: '#1e5244', ground: '#14342c', accent: '#c8f2c8', accent2: '#ffd166', water: '#174a52', seconds: 225 },
-  { name: 'Clocktower Square', motif: 'clock', sky: ['#2a3a6e', '#6a6ab0', '#f2c48d'], far: '#3e4470', mid: '#55486e', ground: '#38304e', accent: '#ffe29a', accent2: '#e86a92', water: '#2e4470', seconds: 215 },
-  { name: 'Coral Cove', motif: 'cove', sky: ['#14607e', '#3aa6a0', '#f7e3a1'], far: '#1e6e7a', mid: '#2e7a6a', ground: '#e0c48d', accent: '#ff8a5c', accent2: '#ff5c7a', water: '#12809e', seconds: 210 },
-  { name: 'Snowy Village', motif: 'snow', sky: ['#33477e', '#7a9cc4', '#f2d8c9'], far: '#5a7396', mid: '#6a7a94', ground: '#e8eef4', accent: '#ffb347', accent2: '#d94f6d', water: '#7aa6c4', seconds: 200 },
-  { name: 'Desert Oasis', motif: 'desert', sky: ['#7a2e4e', '#d96a4a', '#f7c873'], far: '#9c5a44', mid: '#b07a4a', ground: '#e3b878', accent: '#2e9e7a', accent2: '#c94f6d', water: '#2e9eb8', seconds: 195 },
-  { name: 'Rainy Station', motif: 'station', sky: ['#26324e', '#4a5e7e', '#9ab0c4'], far: '#33405c', mid: '#3e4a5e', ground: '#2c3444', accent: '#ffd166', accent2: '#e86a5a', water: '#2e4a66', seconds: 185 },
-  { name: 'Balloon Festival', motif: 'balloon', sky: ['#2e4a8e', '#7a8ed0', '#f7d8a9'], far: '#4a5e96', mid: '#5e6a8e', ground: '#4a6a52', accent: '#ff6b8a', accent2: '#ffd166', water: '#3a6a9e', seconds: 180 },
-  { name: 'Library Garden', motif: 'garden', sky: ['#1e4a3e', '#4a8e6a', '#e8e3a9'], far: '#2e5e4a', mid: '#3a6e52', ground: '#2c5238', accent: '#ffd166', accent2: '#e88ab0', water: '#2e7a7a', seconds: 170 },
-  { name: 'Lighthouse Bay', motif: 'lighthouse', sky: ['#16264e', '#3a5e8e', '#e8a87a'], far: '#26365e', mid: '#34466a', ground: '#2a3450', accent: '#ffe29a', accent2: '#ff6b6b', water: '#1a4a74', seconds: 165 },
+  { name: 'Door-Island Harbor', motif: 'harbor', sky: ['#1d2a5e', '#7a4a7e', '#e88a5a'], far: '#33406e', mid: '#4a3a5e', ground: '#2c3550', accent: '#ffb347', accent2: '#ff6b6b', water: '#1e4a6e', seconds: 240 },
+  { name: 'Crystal Egg Market', motif: 'market', sky: ['#3a1e4e', '#9c3d54', '#f2a65a'], far: '#5e2e4a', mid: '#6e3a3a', ground: '#4a2c34', accent: '#ffd166', accent2: '#ef476f', water: '#5e3a4a', seconds: 230 },
+  { name: 'Singing Crystal Forest', motif: 'forest', sky: ['#0e2a3a', '#1e5e5a', '#7ec8a9'], far: '#17403e', mid: '#1e5244', ground: '#14342c', accent: '#c8f2c8', accent2: '#ffd166', water: '#174a52', seconds: 225 },
+  { name: 'Stair Fragment Square', motif: 'clock', sky: ['#2a3a6e', '#6a6ab0', '#f2c48d'], far: '#3e4470', mid: '#55486e', ground: '#38304e', accent: '#ffe29a', accent2: '#e86a92', water: '#2e4470', seconds: 215 },
+  { name: 'Bubble Aquarium Cove', motif: 'cove', sky: ['#14607e', '#3aa6a0', '#f7e3a1'], far: '#1e6e7a', mid: '#2e7a6a', ground: '#e0c48d', accent: '#ff8a5c', accent2: '#ff5c7a', water: '#12809e', seconds: 210 },
+  { name: 'Mushroom Roof Village', motif: 'snow', sky: ['#33477e', '#7a9cc4', '#f2d8c9'], far: '#5a7396', mid: '#6a7a94', ground: '#e8eef4', accent: '#ffb347', accent2: '#d94f6d', water: '#7aa6c4', seconds: 200 },
+  { name: 'Key-Fish Oasis', motif: 'desert', sky: ['#7a2e4e', '#d96a4a', '#f7c873'], far: '#9c5a44', mid: '#b07a4a', ground: '#e3b878', accent: '#2e9e7a', accent2: '#c94f6d', water: '#2e9eb8', seconds: 195 },
+  { name: 'Moon-Teacup Station', motif: 'station', sky: ['#26324e', '#4a5e7e', '#9ab0c4'], far: '#33405c', mid: '#3e4a5e', ground: '#2c3444', accent: '#ffd166', accent2: '#e86a5a', water: '#2e4a66', seconds: 185 },
+  { name: 'Bubble Aquarium Festival', motif: 'balloon', sky: ['#2e4a8e', '#7a8ed0', '#f7d8a9'], far: '#4a5e96', mid: '#5e6a8e', ground: '#4a6a52', accent: '#ff6b8a', accent2: '#ffd166', water: '#3a6a9e', seconds: 180 },
+  { name: 'Moth Library Garden', motif: 'garden', sky: ['#1e4a3e', '#4a8e6a', '#e8e3a9'], far: '#2e5e4a', mid: '#3a6e52', ground: '#2c5238', accent: '#ffd166', accent2: '#e88ab0', water: '#2e7a7a', seconds: 170 },
+  { name: 'Door-Island Bay', motif: 'lighthouse', sky: ['#16264e', '#3a5e8e', '#e8a87a'], far: '#26365e', mid: '#34466a', ground: '#2a3450', accent: '#ffe29a', accent2: '#ff6b6b', water: '#1a4a74', seconds: 165 },
   { name: 'Mirrorfall Festival', motif: 'festival', sky: ['#241243', '#6a2e7e', '#ff9a62'], far: '#3a1e5e', mid: '#4e2a66', ground: '#331e4e', accent: '#ffd166', accent2: '#ff5c8a', water: '#2a2e6e', seconds: 150 },
 ];
 
@@ -57,21 +57,21 @@ function differenceTemplates(paintingIndex, seedSalt) {
   const carrier = NEIGHBOURS[1];
   const child = NEIGHBOURS[3];
   return [
-    { kind: 'moon', x: j(74, 10), y: j(62, 8), r: 30, label: 'The moon changed its phase' },
-    { kind: 'bird', x: j(196, 16), y: j(58, 8), r: 28, label: 'A bird vanished from the sky' },
-    { kind: 'lantern', x: j(318, 12), y: 96, r: 28, a: lp[0], b: lp[1], label: 'A festival lantern changed colour' },
-    { kind: 'flag', x: j(452, 10), y: j(84, 8), r: 30, a: gp[0], b: gp[1], label: 'The tower flag changed colour' },
-    { kind: 'window', x: j(150, 8), y: j(196, 8), r: 26, secret: true, label: 'A window went dark' },
-    { kind: 'cat', x: j(288, 14), y: j(168, 6), r: 30, label: 'The roof cat slipped away' },
-    { kind: 'clock', x: j(420, 8), y: j(182, 8), r: 30, label: 'The clock tells a different hour' },
-    { kind: 'sign', x: j(64, 8), y: j(262, 10), r: 28, label: 'The signpost symbol changed' },
-    { kind: 'umbrella', x: j(196, 14), y: j(268, 8), r: 34, a: gp[1], b: gp[0], label: 'The market umbrella changed colour' },
-    { kind: 'smoke', x: j(492, 8), y: j(150, 10), r: 28, secret: true, label: 'Chimney smoke curled the other way' },
-    { kind: 'hat', x: runner.x + 22, y: Math.round(runner.y - 111 * runner.scale), r: 28, a: '#ffd166', b: '#2ec4b6', label: "The runner's bobble hat changed colour" },
-    { kind: 'scarf', x: carrier.x - 21, y: Math.round(carrier.y - 126 * carrier.scale), r: 28, a: '#ff5c8a', b: '#2e7f86', label: "The carrier's cap changed colour" },
-    { kind: 'balloon', x: j(512, 8), y: j(246, 12), r: 30, a: '#ff5c7a', b: '#3aa6ff', label: "The child's balloon changed colour" },
-    { kind: 'flowers', x: j(384, 12), y: j(397, 4), r: 32, secret: true, a: fp[0], b: fp[1], label: 'The flower bed changed colour' },
-    { kind: 'duck', x: j(96, 16), y: j(406, 5), r: 30, label: 'A duck left the pond' },
+    { kind: 'moon', x: j(74, 10), y: j(62, 8), r: 30, label: 'The door-island door opened' },
+    { kind: 'bird', x: j(196, 16), y: j(58, 8), r: 28, label: 'The key-fish swam away' },
+    { kind: 'lantern', x: j(318, 12), y: 96, r: 28, a: lp[0], b: lp[1], label: 'A moon-teacup changed colour' },
+    { kind: 'flag', x: j(452, 10), y: j(84, 8), r: 30, a: gp[0], b: gp[1], label: 'The stair-banner changed colour' },
+    { kind: 'window', x: j(150, 8), y: j(196, 8), r: 26, secret: true, label: 'A bubble window went dark' },
+    { kind: 'cat', x: j(288, 14), y: j(168, 6), r: 30, label: 'Nokta the roof moth slipped away' },
+    { kind: 'clock', x: j(420, 8), y: j(182, 8), r: 30, label: 'The singing crystals changed their song' },
+    { kind: 'sign', x: j(64, 8), y: j(262, 10), r: 28, label: 'The mushroom sign symbol changed' },
+    { kind: 'umbrella', x: j(196, 14), y: j(268, 8), r: 34, a: gp[1], b: gp[0], label: 'The giant leaf parasol changed colour' },
+    { kind: 'smoke', x: j(492, 8), y: j(150, 10), r: 28, secret: true, label: 'Teapot steam curled the other way' },
+    { kind: 'hat', x: runner.x + 28, y: Math.round(runner.y - 106 * runner.scale), r: 28, a: '#ffd166', b: '#2ec4b6', label: "Kipra's bell cap changed colour" },
+    { kind: 'scarf', x: carrier.x + 4, y: Math.round(carrier.y - 142 * carrier.scale), r: 28, a: '#ff5c8a', b: '#2e7f86', label: "Brumbok's horn cap changed colour" },
+    { kind: 'balloon', x: j(512, 8), y: j(246, 12), r: 30, a: '#ff5c7a', b: '#3aa6ff', label: "Pipit's bubble aquarium changed colour" },
+    { kind: 'flowers', x: j(384, 12), y: j(397, 4), r: 32, secret: true, a: fp[0], b: fp[1], label: 'The crystal sprouts changed colour' },
+    { kind: 'duck', x: j(96, 16), y: j(406, 5), r: 30, label: 'Tumbara left the pond' },
   ].map((d, i) => ({ id: i, secret: !!d.secret, ...d, x: Math.max(34, Math.min(PAINT_W - 34, d.x)), y: Math.max(34, Math.min(PAINT_H - 26, d.y)) }));
 }
 

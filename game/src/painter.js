@@ -4,6 +4,7 @@
 
 import { PAINT_W, PAINT_H, NEIGHBOURS, seededRandom } from './paintings.js';
 import { drawNeighbour, shade, spriteReady } from './characters.js';
+import { doorIsland, keyFish, moonTeacup, stairFragment, singingCrystals, bubbleOrb } from './objects.js';
 
 function gradient(ctx, x0, y0, x1, y1, stops) {
   const g = ctx.createLinearGradient(x0, y0, x1, y1);
@@ -57,7 +58,7 @@ function drawFarLayer(ctx, painting, rng) {
     for (let i = 0; i < 5; i++) {
       const x = 60 + rng() * 440;
       const y = 40 + rng() * 80;
-      drawBalloonShape(ctx, x, y, 15 + rng() * 9, [painting.accent, painting.accent2, '#7ee0d2'][i % 3]);
+      doorIsland(ctx, x, y, 0.55 + rng() * 0.3, i % 2 === 0, [painting.accent, painting.accent2, '#7ee0d2'][i % 3]);
     }
   }
   if (painting.motif === 'lighthouse') {
@@ -152,6 +153,11 @@ function drawHouses(ctx, painting, rng, time) {
     ctx.lineTo(house.x + house.w / 2, top - 42);
     ctx.lineTo(house.x + house.w + 10, top + 4);
     ctx.closePath(); ctx.fill();
+    // Mushroom-cap roof spots: this is a monster village, not a human street.
+    ctx.fillStyle = 'rgba(255,240,210,0.5)';
+    for (const [fx, fy, fr] of [[0.3, -16, 7], [0.55, -28, 9], [0.74, -13, 6]]) {
+      ctx.beginPath(); ctx.ellipse(house.x + house.w * fx, top + fy, fr, fr * 0.55, -0.3, 0, Math.PI * 2); ctx.fill();
+    }
     ctx.fillStyle = 'rgba(255,224,180,0.28)';
     ctx.beginPath();
     ctx.moveTo(house.x - 10, top + 4); ctx.lineTo(house.x + house.w / 2, top - 42);
@@ -304,8 +310,8 @@ function drawGround(ctx, painting, rng, time) {
 }
 
 function drawFestoon(ctx, painting, time) {
-  // Two strings of lanterns sagging across the square; the lantern
-  // difference hangs on the upper string near x=318, y=96.
+  // Strings of invented floating objects sagging across the monster square:
+  // moon-teacups, key-fish, bubble aquariums and singing crystals.
   for (const [y0, sag, count] of [[66, 44, 11], [118, 36, 9]]) {
     ctx.strokeStyle = 'rgba(24,18,40,0.75)'; ctx.lineWidth = 2.2;
     ctx.beginPath();
@@ -316,15 +322,12 @@ function drawFestoon(ctx, painting, time) {
       const t = (i + 0.5) / count;
       const x = -6 + (PAINT_W + 12) * t;
       const y = (1 - t) * (1 - t) * y0 + 2 * (1 - t) * t * (y0 + sag * 2) + t * t * (y0 - 8);
-      const sway = Math.sin(time * 1.9 + i * 1.7 + y0) * 2.2;
       const colour = [painting.accent, painting.accent2, '#7ee0d2', '#b388ff'][i % 4];
-      glowDot(ctx, x + sway, y + 13, 17, 'rgba(255,205,120,0.5)');
-      ctx.fillStyle = gradient(ctx, x + sway - 7, y + 4, x + sway + 7, y + 22,
-        [[0, shade(colour, 48)], [1, shade(colour, -30)]]);
-      ctx.beginPath(); ctx.ellipse(x + sway, y + 13, 7.5, 9.5, sway * 0.03, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = 'rgba(60,30,20,0.55)'; ctx.lineWidth = 1.3;
-      ctx.beginPath(); ctx.ellipse(x + sway, y + 13, 3.6, 9.2, 0, 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = '#3a2a1a'; ctx.fillRect(x + sway - 3, y + 2, 6, 3);
+      const kind = (i + (y0 > 100 ? 1 : 0)) % 4;
+      if (kind === 0) moonTeacup(ctx, x, y + 14, 0.52, colour, time + i);
+      else if (kind === 1) keyFish(ctx, x, y + 12, 0.62, colour, time + i);
+      else if (kind === 2) bubbleOrb(ctx, x, y + 14, 0.52, colour, time + i);
+      else singingCrystals(ctx, x, y + 16, 0.42, i % 2 ? 'a' : 'b', time + i);
     }
   }
 }
@@ -371,66 +374,21 @@ function drawDifference(ctx, diff, side, painting, time) {
   ctx.save();
   switch (diff.kind) {
     case 'moon': {
-      glowDot(ctx, x, y, 52, 'rgba(255,240,200,0.65)');
-      ctx.fillStyle = gradient(ctx, x - 24, y - 24, x + 24, y + 24, [[0, '#fff8e2'], [1, '#e8cf9a']]);
-      ctx.beginPath(); ctx.arc(x, y, 24, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = 'rgba(190,160,105,0.5)';
-      for (const [dx, dy, r] of [[-8, -4, 5], [7, 8, 4], [10, -10, 3.4]]) {
-        ctx.beginPath(); ctx.arc(x + dx, y + dy, r, 0, Math.PI * 2); ctx.fill();
-      }
-      if (variant === 'b') { // crescent: sky-coloured bite
-        ctx.fillStyle = painting.sky[0];
-        ctx.globalAlpha = 0.92;
-        ctx.beginPath(); ctx.arc(x + 15, y - 6, 21, 0, Math.PI * 2); ctx.fill();
-        ctx.globalAlpha = 1;
-      }
+      doorIsland(ctx, x, y, 1.05, variant === 'b', '#2e9eb8');
       break;
     }
     case 'bird': {
-      if (variant === 'a') {
-        for (const [dx, dy, s] of [[0, 0, 1], [34, 12, 0.72], [-36, 14, 0.66]]) {
-          const flap = Math.sin(time * 6 + dx) * 5 * s;
-          ctx.strokeStyle = '#241c38'; ctx.lineWidth = 3.4 * s; ctx.lineCap = 'round';
-          ctx.beginPath();
-          ctx.moveTo(x + dx - 15 * s, y + dy - flap);
-          ctx.quadraticCurveTo(x + dx - 5 * s, y + dy + 4 * s, x + dx, y + dy);
-          ctx.quadraticCurveTo(x + dx + 6 * s, y + dy + 4 * s, x + dx + 16 * s, y + dy - flap);
-          ctx.stroke();
-          ctx.fillStyle = '#241c38';
-          ctx.beginPath(); ctx.ellipse(x + dx, y + dy + 2 * s, 6 * s, 3.6 * s, 0, 0, Math.PI * 2); ctx.fill();
-        }
-      }
+      if (variant === 'a') { keyFish(ctx, x, y, 1, '#ffd166', time); keyFish(ctx, x + 38, y + 14, 0.68, '#7ee0d2', time + 1); keyFish(ctx, x - 38, y + 16, 0.6, '#ff8ab0', time + 2); }
       break;
     }
     case 'lantern': {
-      const colour = variant === 'a' ? diff.a : diff.b;
       ctx.strokeStyle = 'rgba(24,18,40,0.8)'; ctx.lineWidth = 2.4;
-      ctx.beginPath(); ctx.moveTo(x, y - 30); ctx.lineTo(x, y - 14); ctx.stroke();
-      glowDot(ctx, x, y, 40, 'rgba(255,214,140,0.75)');
-      ctx.fillStyle = gradient(ctx, x - 15, y - 16, x + 15, y + 16, [[0, shade(colour, 60)], [1, shade(colour, -38)]]);
-      ctx.beginPath(); ctx.ellipse(x, y, 15, 18, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = 'rgba(60,30,20,0.6)'; ctx.lineWidth = 1.8;
-      for (const rx of [7, 12]) {
-        ctx.beginPath(); ctx.ellipse(x, y, rx, 17.4, 0, 0, Math.PI * 2); ctx.stroke();
-      }
-      ctx.fillStyle = '#3a2a1a';
-      ctx.fillRect(x - 6, y - 21, 12, 5);
-      ctx.fillRect(x - 5, y + 17, 10, 4);
-      ctx.strokeStyle = colour; ctx.lineWidth = 2.4;
-      ctx.beginPath(); ctx.moveTo(x, y + 21); ctx.lineTo(x, y + 30); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x, y - 34); ctx.lineTo(x, y - 16); ctx.stroke();
+      moonTeacup(ctx, x, y, 1.05, variant === 'a' ? diff.a : diff.b, time);
       break;
     }
     case 'flag': {
-      const colour = variant === 'a' ? diff.a : diff.b;
-      const wave = Math.sin(time * 3.4) * 3;
-      ctx.fillStyle = gradient(ctx, x - 24, y - 14, x + 24, y + 14, [[0, shade(colour, 42)], [1, shade(colour, -34)]]);
-      ctx.beginPath();
-      ctx.moveTo(x - 24, y - 15);
-      ctx.quadraticCurveTo(x, y - 20 + wave, x + 26, y - 12 + wave);
-      ctx.quadraticCurveTo(x, y - 2 + wave, x - 24, y + 6);
-      ctx.closePath(); ctx.fill();
-      ctx.fillStyle = 'rgba(255,244,214,0.92)';
-      ctx.beginPath(); ctx.arc(x - 8, y - 6 + wave * 0.4, 5.4, 0, Math.PI * 2); ctx.fill();
+      stairFragment(ctx, x, y, 1.05, variant === 'a' ? diff.a : diff.b, time);
       break;
     }
     case 'window': {
@@ -462,7 +420,7 @@ function drawDifference(ctx, diff, side, painting, time) {
         ctx.beginPath(); ctx.moveTo(x - 36, y + 19); ctx.lineTo(x + 36, y + 19); ctx.stroke();
         ctx.fillStyle = 'rgba(10,8,24,0.35)';
         ctx.beginPath(); ctx.ellipse(x, y + 19, 26, 5, 0, 0, Math.PI * 2); ctx.fill();
-        const ch = 80; const cw = ch * (catImg.naturalWidth / catImg.naturalHeight);
+        const ch = 94; const cw = ch * (catImg.naturalWidth / catImg.naturalHeight);
         ctx.drawImage(catImg, x - cw / 2, y + 19 - ch, cw, ch);
       } else if (variant === 'a') {
         // Roof line the cat sits on, tail curled, eyes half closed.
@@ -490,25 +448,7 @@ function drawDifference(ctx, diff, side, painting, time) {
       break;
     }
     case 'clock': {
-      glowDot(ctx, x, y, 38, 'rgba(255,230,170,0.5)');
-      ctx.fillStyle = '#2c2440';
-      ctx.beginPath(); ctx.arc(x, y, 26, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = gradient(ctx, x - 20, y - 20, x + 20, y + 20, [[0, '#fff6dc'], [1, '#e3cf9f']]);
-      ctx.beginPath(); ctx.arc(x, y, 22, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#4a3a5e';
-      for (let i = 0; i < 12; i++) {
-        const a = (i / 12) * Math.PI * 2;
-        ctx.beginPath(); ctx.arc(x + Math.sin(a) * 17.5, y - Math.cos(a) * 17.5, i % 3 === 0 ? 2.4 : 1.4, 0, Math.PI * 2); ctx.fill();
-      }
-      const hourAngle = variant === 'a' ? (7.1 / 12) * Math.PI * 2 : (11.55 / 12) * Math.PI * 2;
-      const minAngle = variant === 'a' ? (8 / 60) * Math.PI * 2 : (52 / 60) * Math.PI * 2;
-      ctx.strokeStyle = '#33254e'; ctx.lineCap = 'round';
-      ctx.lineWidth = 4.4;
-      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.sin(hourAngle) * 11, y - Math.cos(hourAngle) * 11); ctx.stroke();
-      ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + Math.sin(minAngle) * 16.5, y - Math.cos(minAngle) * 16.5); ctx.stroke();
-      ctx.fillStyle = '#c94f6d';
-      ctx.beginPath(); ctx.arc(x, y, 3.2, 0, Math.PI * 2); ctx.fill();
+      singingCrystals(ctx, x, y + 8, 0.92, variant, time);
       break;
     }
     case 'sign': {
@@ -553,6 +493,8 @@ function drawDifference(ctx, diff, side, painting, time) {
         ctx.quadraticCurveTo(x + Math.cos(a1) * 52, y - 30 + Math.sin(a1) * 30, x, y - 30);
         ctx.fill();
       }
+      ctx.strokeStyle = 'rgba(20,60,30,0.55)'; ctx.lineWidth = 2;
+      for (const dx of [-36, -18, 0, 18, 36]) { ctx.beginPath(); ctx.moveTo(x, y - 28); ctx.quadraticCurveTo(x + dx * 0.7, y - 16, x + dx * 1.35, y + 2); ctx.stroke(); }
       ctx.fillStyle = '#ffd166';
       ctx.beginPath(); ctx.arc(x, y - 33, 4, 0, Math.PI * 2); ctx.fill();
       break;
@@ -606,23 +548,9 @@ function drawDifference(ctx, diff, side, painting, time) {
       break;
     }
     case 'balloon': {
-      const colour = variant === 'a' ? diff.a : diff.b;
-      const bob = Math.sin(time * 2.2) * 3;
       ctx.strokeStyle = 'rgba(40,30,50,0.75)'; ctx.lineWidth = 1.8;
-      ctx.beginPath();
-      ctx.moveTo(x, y + 20 + bob);
-      ctx.quadraticCurveTo(x - 6, y + 42, 515, 284); // string ends in the child's raised hand
-      ctx.stroke();
-      const g = ctx.createRadialGradient(x - 8, y - 10 + bob, 2, x, y + bob, 30);
-      g.addColorStop(0, shade(colour, 68)); g.addColorStop(1, shade(colour, -38));
-      ctx.fillStyle = g;
-      ctx.beginPath(); ctx.ellipse(x, y + bob, 19, 23, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = 'rgba(255,255,255,0.55)';
-      ctx.beginPath(); ctx.ellipse(x - 7, y - 9 + bob, 5, 9, -0.4, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = shade(colour, -44);
-      ctx.beginPath();
-      ctx.moveTo(x - 4, y + 22 + bob); ctx.lineTo(x + 4, y + 22 + bob); ctx.lineTo(x, y + 28 + bob);
-      ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(x, y + 24); ctx.quadraticCurveTo(x - 8, y + 44, 515, 284); ctx.stroke();
+      bubbleOrb(ctx, x, y, 1.05, variant === 'a' ? diff.a : diff.b, time);
       break;
     }
     case 'flowers': {
@@ -637,7 +565,7 @@ function drawDifference(ctx, diff, side, painting, time) {
           const a = (p / 5) * Math.PI * 2;
           ctx.fillStyle = gradient(ctx, fx, fy - 6, fx, fy + 6, [[0, shade(colour, 46)], [1, shade(colour, -26)]]);
           ctx.beginPath();
-          ctx.ellipse(fx + Math.cos(a) * 4.6, fy + Math.sin(a) * 4.6, 4.4, 3.2, a, 0, Math.PI * 2);
+          ctx.moveTo(fx, fy - 9); ctx.lineTo(fx + 4.6, fy + 3); ctx.lineTo(fx - 4.6, fy + 3); ctx.closePath();
           ctx.fill();
         }
         ctx.fillStyle = '#fff2b0';
@@ -651,7 +579,7 @@ function drawDifference(ctx, diff, side, painting, time) {
         const bob = Math.sin(time * 2.6) * 1.8;
         ctx.strokeStyle = 'rgba(255,240,200,0.55)'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.ellipse(x, y + 13, 42, 7.5, 0, 0, Math.PI * 2); ctx.stroke();
-        const dw = 70; const dh = dw * (duckImg.naturalHeight / duckImg.naturalWidth);
+        const dw = 96; const dh = dw * (duckImg.naturalHeight / duckImg.naturalWidth);
         ctx.drawImage(duckImg, x - dw / 2, y + 17 - dh + bob, dw, dh);
       } else if (variant === 'a') {
         const bob = Math.sin(time * 2.6) * 1.8;
